@@ -22,7 +22,7 @@ const INCLUDED = [
 
 export default function Pricing() {
     return (
-        <div className="min-h-screen bg-paper text-paper-ink">
+        <div className="paper-page min-h-screen bg-paper text-paper-ink">
             <SiteHeader />
             <main className="mx-auto max-w-[1240px] px-6 pt-16 pb-24 lg:px-8 lg:pt-24">
                 <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-20">

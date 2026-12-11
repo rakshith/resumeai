@@ -10,7 +10,7 @@ export function LegalPage({ title, updated, intro, children }: {
     children: ReactNode;
 }) {
     return (
-        <div className="min-h-screen bg-paper text-paper-ink">
+        <div className="paper-page min-h-screen bg-paper text-paper-ink">
             <SiteHeader />
             <main className="mx-auto max-w-[720px] px-6 pt-16 pb-24 lg:pt-24">
                 <p className="font-mono text-xs text-paper-ink-3">Last updated {updated}</p>

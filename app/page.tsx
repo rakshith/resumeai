@@ -216,7 +216,7 @@ function ResumeSheet() {
 
 export default function Home() {
     return (
-        <div className="min-h-screen bg-paper text-paper-ink">
+        <div className="paper-page min-h-screen bg-paper text-paper-ink">
             <SiteHeader />
 
             <main>

@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/marketing/SiteHeader";
 
 export default function NotFound() {
     return (
-        <div className="flex min-h-screen flex-col bg-paper text-paper-ink">
+        <div className="paper-page flex min-h-screen flex-col bg-paper text-paper-ink">
             <SiteHeader />
             <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-6 py-24 lg:px-8">
                 <p className="font-mono text-sm text-paper-ink-3 tabular-nums">404</p>
