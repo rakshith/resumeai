@@ -74,7 +74,7 @@ export function ExportActions({ resumeLength = "1", resume }: ExportActionsProps
                     ) : (
                         <FileDown className="h-4 w-4" />
                     )}
-                    {isExportingPdf ? "Generating..." : "Export PDF"}
+                    {isExportingPdf ? "Exporting" : "Export PDF"}
                 </Button>
 
                 <Button
@@ -90,7 +90,7 @@ export function ExportActions({ resumeLength = "1", resume }: ExportActionsProps
                     ) : (
                         <FileText className="h-4 w-4" />
                     )}
-                    {isExportingDocx ? "Generating..." : "Export DOCX"}
+                    {isExportingDocx ? "Exporting" : "Export DOCX"}
                 </Button>
             </div>
 

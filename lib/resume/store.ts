@@ -30,6 +30,13 @@ export async function listResumes(): Promise<Result<Omit<ResumeRow, "data">[]>> 
     return { data: (data ?? []) as Omit<ResumeRow, "data">[], error: null };
 }
 
+/** Every resume the user owns, with its content, for "Download my data". */
+export async function exportResumes(): Promise<Result<ResumeRow[]>> {
+    const { data, error } = await backend().from("resumes").select("*").order("updated_at", { ascending: false });
+    if (error) return fail(error, "Couldn't load your resumes.");
+    return { data: (data ?? []) as ResumeRow[], error: null };
+}
+
 export async function getResume(id: string): Promise<Result<ResumeRow>> {
     const { data, error } = await backend().from("resumes").select("*").eq("id", id).maybeSingle();
     if (error) return fail(error, "Couldn't load this resume.");

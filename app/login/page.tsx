@@ -1,7 +1,8 @@
 "use client";
 
-import { Suspense, useState } from "react";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ function LoginForm() {
     const router = useRouter();
     const params = useSearchParams();
     const next = safeNext(params.get("next"));
-    const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
+    const [mode, setMode] = useState<"sign-in" | "sign-up">(params.get("mode") === "sign-up" ? "sign-up" : "sign-in");
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -58,21 +59,16 @@ function LoginForm() {
     return (
         <div className="w-full max-w-sm space-y-6">
             <div className="space-y-2 text-center">
-                <Link href="/" className="inline-flex items-center gap-2 font-bold text-lg">
-                    <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    ResumeAI
-                </Link>
-                <h1 className="text-2xl font-extrabold tracking-tight">
-                    {isSignUp ? "Create your account" : "Welcome back"}
+                <Brand className="mb-6" />
+                <h1 className="text-2xl font-medium">
+                    {isSignUp ? "Create your account" : "Sign in"}
                 </h1>
                 <p className="text-sm text-muted-foreground">
                     {isSignUp ? "Build and save resumes from scratch." : "Sign in to continue to your resumes."}
                 </p>
             </div>
 
-            <form onSubmit={onSubmit} className="space-y-4 rounded-xl border bg-card p-6 shadow-sm">
+            <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
                 {isSignUp && (
                     <div className="space-y-2">
                         <Label htmlFor="name">Full name</Label>
@@ -84,7 +80,14 @@ function LoginForm() {
                     <Input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="password">Password</Label>
+                    <div className="flex items-baseline justify-between">
+                        <Label htmlFor="password">Password</Label>
+                        {!isSignUp && (
+                            <Link href="/forgot-password" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                                Forgot password?
+                            </Link>
+                        )}
+                    </div>
                     <Input
                         id="password"
                         type="password"
@@ -97,12 +100,19 @@ function LoginForm() {
                 </div>
 
                 {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-                {notice && <p role="status" className="text-sm text-emerald-600">{notice}</p>}
+                {notice && <p role="status" className="text-sm text-primary">{notice}</p>}
 
                 <Button type="submit" className="w-full" disabled={busy}>
                     {busy && <Loader2 className="h-4 w-4 animate-spin" />}
                     {isSignUp ? "Create account" : "Sign in"}
                 </Button>
+                {isSignUp && (
+                    <p className="text-center text-xs leading-[1.5] text-muted-foreground">
+                        By creating an account you agree to the{" "}
+                        <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">terms of use</Link> and{" "}
+                        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">privacy policy</Link>.
+                    </p>
+                )}
             </form>
 
             <p className="text-center text-sm text-muted-foreground">
@@ -124,7 +134,7 @@ function LoginForm() {
 
 export default function LoginPage() {
     return (
-        <main className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-background to-muted/40">
+        <main className="min-h-screen flex items-center justify-center p-6 bg-background">
             <Suspense>
                 <LoginForm />
             </Suspense>

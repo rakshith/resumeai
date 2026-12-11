@@ -203,7 +203,7 @@ export function ResumeEditor({ initial }: { initial: ResumeRow }) {
                             setAutoTitle(false);
                             setTitle(e.target.value);
                         }}
-                        className="h-9 max-w-xs border-transparent bg-transparent text-lg font-bold shadow-none hover:border-input focus-visible:border-input"
+                        className="h-9 max-w-xs border-transparent bg-transparent text-lg font-medium shadow-none hover:border-input focus-visible:border-input"
                     />
                     <SaveIndicator state={saveState} onRetry={save} />
                 </div>
@@ -375,12 +375,12 @@ export function ResumeEditor({ initial }: { initial: ResumeRow }) {
                 <div className="min-w-0">
                     <div className="lg:sticky lg:top-6 space-y-2">
                         <div className="flex items-center justify-between px-1">
-                            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">Live preview · A4</span>
+                            <span className="text-sm text-muted-foreground">Live preview, A4</span>
                             <Link href="/dashboard/templates" className="text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline">
                                 Browse templates
                             </Link>
                         </div>
-                        <div ref={previewBox} className="rounded-md border bg-white shadow-xl overflow-hidden lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+                        <div ref={previewBox} className="rounded-[4px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_12px_32px_-12px_rgba(0,0,0,0.16)] overflow-hidden lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
                             {previewWidth > 0 && (
                                 <ScaledSheet width={previewWidth}>
                                     <ResumeHtml resume={preview} template={template} />

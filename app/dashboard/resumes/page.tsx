@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Copy, FilePlus2, LayoutTemplate, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardLayout } from "@/components/DashboardLayout";
+import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { PageLoading, PageMessage } from "@/components/builder/PageState";
 import { useSession } from "@/lib/backend/useSession";
@@ -69,7 +70,7 @@ export default function ResumesPage() {
             <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed p-10 text-center">
                 <FilePlus2 className="h-10 w-10 text-muted-foreground" />
                 <div>
-                    <h2 className="font-semibold">Build your first resume</h2>
+                    <h2 className="font-medium">Build your first resume</h2>
                     <p className="text-sm text-muted-foreground mt-1">Start from a blank page with AI help, or pick a template for your industry.</p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -110,23 +111,21 @@ export default function ResumesPage() {
 
     return (
         <DashboardLayout>
-            <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-4xl">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">My Resumes</h1>
-                        <p className="text-muted-foreground mt-1 text-sm md:text-base">Saved to your account and synced across devices.</p>
-                    </div>
-                    {items && items.length > 0 && (
-                        <div className="flex gap-2">
+            <div className="max-w-4xl px-6 py-8 lg:px-8 lg:py-10">
+                <PageHeader
+                    title="My resumes"
+                    description="Saved to your account and available on any device"
+                    actions={items && items.length > 0 && (
+                        <>
                             <Button asChild variant="outline" className="gap-2">
-                                <Link href="/dashboard/templates"><LayoutTemplate className="h-4 w-4" /> Templates</Link>
+                                <Link href="/dashboard/templates"><LayoutTemplate className="size-4" strokeWidth={1.5} /> Templates</Link>
                             </Button>
                             <Button asChild className="gap-2">
-                                <Link href="/dashboard/builder/new"><FilePlus2 className="h-4 w-4" /> New resume</Link>
+                                <Link href="/dashboard/builder/new"><FilePlus2 className="size-4" strokeWidth={1.5} /> New resume</Link>
                             </Button>
-                        </div>
+                        </>
                     )}
-                </div>
+                />
                 {body}
             </div>
         </DashboardLayout>

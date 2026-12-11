@@ -42,6 +42,10 @@ export function friendlyError(error: { code?: string; status?: number; message?:
             return "Use a password of at least 8 characters.";
         case "INVALID_EMAIL":
             return "Enter a valid email address.";
+        case "INVALID_PASSWORD":
+            return "Your current password isn't right.";
+        case "PASSWORD_TOO_LONG":
+            return "Use a password of at most 128 characters.";
         case "EMAIL_NOT_VERIFIED":
             return "Please verify your email first. Check your inbox for the link.";
     }

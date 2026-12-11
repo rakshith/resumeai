@@ -66,7 +66,7 @@ export function AiButton({
             size="sm"
             onClick={onClick}
             disabled={busy || disabled}
-            className="gap-1.5 border-violet-300/60 text-violet-700 hover:bg-violet-50 hover:text-violet-800 dark:text-violet-300 dark:hover:bg-violet-950"
+            className="gap-1.5 border-primary/30 text-primary hover:bg-primary/5 hover:text-primary"
         >
             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
             {children}
@@ -249,9 +249,9 @@ export function SkillsEditor({
                 onBlur={() => draft.trim() && add(draft)}
             />
             {suggestions.length > 0 && (
-                <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 dark:border-violet-900 dark:bg-violet-950/30">
+                <div className="rounded-lg border border-primary/20 bg-primary/5 p-3">
                     <div className="mb-2 flex items-center justify-between">
-                        <p className="text-xs font-medium text-violet-800 dark:text-violet-300">Suggested skills — click to add</p>
+                        <p className="text-xs font-medium text-primary">Suggested skills, click to add</p>
                         <button type="button" className="text-xs text-muted-foreground hover:text-foreground" onClick={onDismissSuggestions}>
                             Dismiss
                         </button>
@@ -262,7 +262,7 @@ export function SkillsEditor({
                                 key={s}
                                 type="button"
                                 onClick={() => onAcceptSuggestion(s)}
-                                className="inline-flex items-center gap-1 rounded-full border border-violet-300 bg-white px-2.5 py-1 text-xs font-medium text-violet-800 hover:bg-violet-100 dark:bg-transparent dark:text-violet-200"
+                                className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-card px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-primary/10"
                             >
                                 <Plus className="h-3 w-3" /> {s}
                             </button>

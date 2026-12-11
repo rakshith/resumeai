@@ -7,8 +7,9 @@ import { PageLoading, PageMessage } from "@/components/builder/PageState";
 import { useSession } from "@/lib/backend/useSession";
 import { createResume } from "@/lib/resume/store";
 import { getTemplate } from "@/lib/resume/templates";
+import { readPreferences } from "@/lib/preferences";
 
-/** Creates a blank resume (optionally with ?template=<id>) and opens it in the builder. */
+/** Creates a blank resume (?template=<id>, else the default from Settings) and opens it in the builder. */
 function NewResume() {
     const router = useRouter();
     const params = useSearchParams();
@@ -18,7 +19,7 @@ function NewResume() {
 
     async function create() {
         setError(null);
-        const template = getTemplate(params.get("template"));
+        const template = getTemplate(params.get("template") ?? readPreferences().defaultTemplate);
         const res = await createResume({ templateId: template.id, title: "Untitled resume" });
         if (res.error !== null) setError(res.error);
         else router.replace(`/dashboard/builder/${res.data.id}`);

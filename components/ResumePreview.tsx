@@ -166,25 +166,25 @@ export function ResumePreview({ resume, onMaximize, isFullscreen = false, printR
         </div>
     );
 
-    const pageClassName = `${isFullscreen ? 'w-[95%]' : 'w-full max-w-[210mm]'} bg-white shadow-2xl rounded-sm border border-border/50 transition-all duration-300 print:shadow-none print:border-none print:rounded-none print:w-full print:max-w-none`;
+    const pageClassName = `${isFullscreen ? 'w-[95%]' : 'w-full max-w-[210mm]'} bg-white rounded-[4px] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_12px_32px_-12px_rgba(0,0,0,0.16)] print:shadow-none print:border-none print:rounded-none print:w-full print:max-w-none`;
 
     return (
         <div className={`w-full flex flex-col items-center ${isFullscreen ? 'bg-transparent' : ''}`}>
             {/* Header / Actions */}
             {!isFullscreen && (
-                <div className="w-full max-w-[210mm] mb-1.5 flex items-center justify-between px-1">
+                <div className="w-full max-w-[210mm] mb-3 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">A4 Preview</span>
+                        <span className="text-sm text-muted-foreground">A4 preview</span>
                     </div>
                     {onMaximize && (
                         <Button
                             variant="ghost"
                             size="sm"
-                            className="h-7 px-2 gap-1.5 text-muted-foreground hover:text-foreground hover:bg-muted"
+                            className="h-8 gap-1.5 px-2.5 font-normal text-muted-foreground hover:text-foreground"
                             onClick={onMaximize}
                         >
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span className="text-[10px] font-bold uppercase tracking-tight">Fullscreen</span>
+                            <Maximize2 className="size-4" strokeWidth={1.5} />
+                            Full screen
                         </Button>
                     )}
                 </div>
@@ -223,7 +223,7 @@ export function ResumePreview({ resume, onMaximize, isFullscreen = false, printR
                         data-print-container="true"
                         className={`${pageClassName} resume-page mb-4`}
                     >
-                        <div className={`px-4 py-1 text-[10px] uppercase tracking-wider font-bold border-b ${isFullscreen ? 'bg-gray-50 text-gray-400' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>
+                        <div className={`px-4 py-1 font-mono text-[11px] text-gray-500 border-b border-gray-100 bg-gray-50 print:hidden`}>
                             Page 1
                         </div>
                         {renderPageContent(1)}
@@ -234,7 +234,7 @@ export function ResumePreview({ resume, onMaximize, isFullscreen = false, printR
                         data-print-container="true"
                         className={`${pageClassName} resume-page`}
                     >
-                        <div className={`px-4 py-1 text-[10px] uppercase tracking-wider font-bold border-b ${isFullscreen ? 'bg-gray-50 text-gray-400' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>
+                        <div className={`px-4 py-1 font-mono text-[11px] text-gray-500 border-b border-gray-100 bg-gray-50 print:hidden`}>
                             Page 2
                         </div>
                         {renderPageContent(2)}
@@ -244,9 +244,9 @@ export function ResumePreview({ resume, onMaximize, isFullscreen = false, printR
 
             {/* Page indicator (only if not fullscreen) */}
             {!isFullscreen && (
-                <div className="mt-3 text-[10px] uppercase tracking-tighter font-bold text-muted-foreground/40">
-                    ATS COMPLIANT FORMAT • {resumeLength === "2" ? "PAGE 1 OF 2" : "PAGE 1 OF 1"}
-                </div>
+                <p className="mt-3 text-xs text-muted-foreground tabular-nums">
+                    Single column, readable by applicant tracking systems · {resumeLength === "2" ? "2 pages" : "1 page"}
+                </p>
             )}
         </div>
     );
