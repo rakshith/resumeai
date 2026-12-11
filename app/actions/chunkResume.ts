@@ -1,7 +1,7 @@
 "use server";
 
 import { generateObject } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { AI_MODELS, aiModel } from "@/lib/ai";
 import { z } from "zod";
 
 const experienceItemSchema = z.object({
@@ -124,7 +124,7 @@ Resume chunk:
     for (const chunk of chunks) {
         try {
             const { object } = await generateObject({
-                model: openai("gpt-4o-mini"),
+                model: aiModel(AI_MODELS.chunk),
                 prompt: extractionPrompt.replace("{chunk}", chunk),
                 schema: factualResumeSchema,
                 temperature: 0.1,

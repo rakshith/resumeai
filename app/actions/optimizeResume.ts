@@ -1,7 +1,7 @@
 "use server";
 
 import { generateText, Output } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { AI_MODELS, aiModel } from "@/lib/ai";
 import { z } from "zod";
 
 /* -------------------- Schemas -------------------- */
@@ -105,7 +105,7 @@ ${inputData}
 
     try {
         const result = await generateText({
-            model: openai(process.env.NODE_ENV === "production" ? "gpt-5.2" : "gpt-4o-mini"),
+            model: aiModel(AI_MODELS.optimize),
             prompt: optimizationPrompt,
             temperature: 0.3,
             output: Output.object({ schema: optimizeResponseSchema }),

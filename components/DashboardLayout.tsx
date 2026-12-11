@@ -5,18 +5,30 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { LogIn, LogOut } from "lucide-react"
+import { useSession } from "@/lib/backend/useSession"
 
 interface SidebarProps {
     children: React.ReactNode
 }
 
-const menuItems = [
+const menuItems: { title: string; href: string; match?: string; icon: React.ReactNode }[] = [
     {
         title: "Optimize Resume",
         href: "/dashboard",
         icon: (
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        ),
+    },
+    {
+        title: "Build Resume",
+        href: "/dashboard/builder/new",
+        match: "/dashboard/builder",
+        icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
         ),
     },
@@ -66,7 +78,7 @@ function SidebarContent() {
             {/* Navigation */}
             <nav className="flex-1 px-3 py-4 space-y-1">
                 {menuItems.map((item) => {
-                    const isActive = pathname === item.href
+                    const isActive = item.match ? pathname.startsWith(item.match) : pathname === item.href
                     return (
                         <Link
                             key={item.href}
@@ -83,6 +95,8 @@ function SidebarContent() {
                 })}
             </nav>
 
+            <AccountBox />
+
             {/* Bottom Section */}
             <div className="p-4 border-t border-border/50">
                 <div className="rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 p-4">
@@ -95,6 +109,33 @@ function SidebarContent() {
                     </Button>
                 </div>
             </div>
+        </div>
+    )
+}
+
+function AccountBox() {
+    const session = useSession()
+    if (session.status === "loading" || session.status === "unavailable") return null
+    if (session.status === "signed-out") {
+        return (
+            <div className="px-3 pb-3">
+                <Button asChild variant="outline" size="sm" className="w-full gap-2">
+                    <Link href="/login"><LogIn className="h-4 w-4" /> Sign in to save resumes</Link>
+                </Button>
+            </div>
+        )
+    }
+    return (
+        <div className="mx-3 mb-3 flex items-center gap-2 rounded-lg border px-3 py-2">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                {(session.user.name || session.user.email || "?").slice(0, 1).toUpperCase()}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground" title={session.user.email ?? undefined}>
+                {session.user.email || session.user.name}
+            </span>
+            <Button variant="ghost" size="icon-sm" aria-label="Sign out" title="Sign out" onClick={session.signOut}>
+                <LogOut className="h-4 w-4" />
+            </Button>
         </div>
     )
 }

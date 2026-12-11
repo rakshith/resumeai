@@ -1,37 +1,30 @@
 "use client";
 
+import { createElement } from "react";
 import { saveAs } from "file-saver";
+import { compactResume, type ResumeDocument } from "@/lib/resume/document";
+import type { ResumeTemplate } from "@/lib/resume/templates";
 
+/**
+ * Builds the PDF in the browser from the resume JSON and a template: no server, no headless
+ * browser, no per-export cost. The PDF library loads only when the user first exports.
+ */
 export async function exportToPdf(
-    htmlElement: HTMLElement | null,
-    filename: string = "resume.pdf",
-    resumeLength: "1" | "2" = "1"
+    resume: ResumeDocument,
+    template: ResumeTemplate,
+    filename: string = "resume.pdf"
 ): Promise<void> {
-    if (!htmlElement) {
-        console.error("No HTML element provided for PDF export");
-        return;
-    }
+    const [{ pdf }, { ResumePdf }] = await Promise.all([
+        import("@react-pdf/renderer"),
+        import("@/components/resume/ResumePdf"),
+    ]);
+    const element = createElement(ResumePdf, { resume: compactResume(resume), template });
+    // ResumePdf renders a <Document>, which is what pdf() expects.
+    const blob = await pdf(element as Parameters<typeof pdf>[0]).toBlob();
+    saveAs(blob, filename);
+}
 
-    try {
-        const response = await fetch("/api/export-pdf", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                html: htmlElement.innerHTML,
-                resumeLength,
-            }),
-        });
-
-        if (!response.ok) {
-            throw new Error("Failed to generate PDF");
-        }
-
-        const blob = await response.blob();
-        saveAs(blob, filename);
-    } catch (error) {
-        console.error("PDF export error:", error);
-        throw error;
-    }
+export function resumeFileName(resume: ResumeDocument, ext: "pdf" | "docx"): string {
+    const base = (resume.name || "resume").trim().replace(/[^\w\- ]+/g, "").replace(/\s+/g, "_");
+    return `${base || "resume"}.${ext}`;
 }

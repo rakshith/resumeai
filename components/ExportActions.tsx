@@ -5,15 +5,19 @@ import { Button } from "@/components/ui/button";
 import { FileDown, FileText, Lock, Loader2 } from "lucide-react";
 import { exportToDocx } from "@/utils/exportDocx";
 import { exportToPdf } from "@/utils/exportPdf";
-import { ResumeData } from "@/lib/resumeData";
+import { dummyResume, ResumeData } from "@/lib/resumeData";
+import { normalizeResume } from "@/lib/resume/document";
+import { getTemplate } from "@/lib/resume/templates";
+import { toast } from "sonner";
 
 interface ExportActionsProps {
-    printRef: React.RefObject<HTMLDivElement | null>;
+    /** No longer used: the PDF is built from `resume`, not from the preview DOM. */
+    printRef?: React.RefObject<HTMLDivElement | null>;
     resumeLength?: "1" | "2";
     resume?: Omit<ResumeData, 'email' | 'phone' | 'location'> & Partial<Pick<ResumeData, 'email' | 'phone' | 'location'>>;
 }
 
-export function ExportActions({ printRef, resumeLength = "1", resume }: ExportActionsProps) {
+export function ExportActions({ resumeLength = "1", resume }: ExportActionsProps) {
     // Simulated Pro status - set to false for paywall gating
     const isPro = true;
     const [isExportingPdf, setIsExportingPdf] = useState(false);
@@ -24,9 +28,11 @@ export function ExportActions({ printRef, resumeLength = "1", resume }: ExportAc
         
         setIsExportingPdf(true);
         try {
-            await exportToPdf(printRef.current, "resume.pdf", resumeLength);
+            // Same look as the on-screen preview: the Classic ATS template.
+            await exportToPdf(normalizeResume(resume ?? dummyResume), getTemplate("classic"), "resume.pdf");
         } catch (error) {
             console.error("Failed to export PDF:", error);
+            toast.error("Failed to export PDF. Please try again.");
         } finally {
             setIsExportingPdf(false);
         }

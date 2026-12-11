@@ -30,6 +30,8 @@ interface ResumeData {
     institution: string;
     year: string;
   } | string>;
+  links?: string[];
+  certifications?: string[];
 }
 
 export async function exportResumeToDocx(
@@ -200,6 +202,15 @@ export async function exportResumeToDocx(
                 }),
               ]
             : []),
+          ...(resume.links ?? []).filter(Boolean).flatMap((link, i) => [
+            new TextRun({
+              text: resume.email || resume.phone || resume.location || i > 0 ? "  •  " : "",
+              size: 20,
+              font: "Arial",
+              color: "D1D5DB",
+            }),
+            new TextRun({ text: link, size: 20, font: "Arial", color: "6B7280" }),
+          ]),
         ],
         alignment: AlignmentType.CENTER,
         spacing: { after: 200 },
@@ -439,6 +450,26 @@ export async function exportResumeToDocx(
             })
           );
         }
+      });
+    }
+
+    // Certifications go at the end of the last page
+    const certifications = (resume.certifications ?? []).filter(Boolean);
+    if (certifications.length) {
+      const lastPage = resumeLength === "2" ? secondPageContent : firstPageContent;
+      lastPage.push(new Paragraph({ spacing: { after: 200 } }));
+      lastPage.push(createSectionHeader("Certifications"));
+      certifications.forEach((cert) => {
+        lastPage.push(
+          new Paragraph({
+            children: [
+              new TextRun({ text: "• ", size: 21, font: "Arial" }),
+              new TextRun({ text: cert, size: 21, font: "Arial", color: "374151" }),
+            ],
+            spacing: { after: 60 },
+            indent: { left: 360 },
+          })
+        );
       });
     }
 

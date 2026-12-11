@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { optimizeResume, type ResumeJSON, type ATSInsights } from "@/app/actions/optimizeResume"
 import { parseResumeFile } from "@/app/actions/parseResumeFile"
+import { ACCEPTED_EXTENSIONS, MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL, toUploadPayload } from "@/lib/documents/formats"
+import { toast } from "sonner"
 import { chunkResumeText } from "@/app/actions/chunkResume"
 
 import { Button } from "@/components/ui/button"
@@ -45,19 +47,30 @@ export function PromptBox({ onOptimize }: PromptBoxProps) {
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
-            const uploadedFile = e.target.files[0]
+            const input = e.target
+            const uploadedFile = input.files![0]
+            if (uploadedFile.size > MAX_UPLOAD_BYTES) {
+                toast.error(`That file is over ${MAX_UPLOAD_LABEL}. Upload a smaller file.`)
+                input.value = ""
+                return
+            }
             setFile(uploadedFile)
             setResumeText("")
 
             setIsParsing(true)
             try {
-                const extractedText = await parseResumeFile(uploadedFile)
-                setResumeText(extractedText)
-            } catch (error) {
-                alert(error instanceof Error ? error.message : "Failed to parse file")
+                const result = await parseResumeFile(await toUploadPayload(uploadedFile))
+                if (result.ok) {
+                    setResumeText(result.text)
+                } else {
+                    toast.error(result.error)
+                    setFile(null)
+                    input.value = ""
+                }
+            } catch {
+                toast.error("We couldn't read that file. Please try again, or paste your resume as text.")
                 setFile(null)
-                setResumeText("")
-                e.target.value = ""
+                input.value = ""
             } finally {
                 setIsParsing(false)
             }
@@ -175,7 +188,7 @@ export function PromptBox({ onOptimize }: PromptBoxProps) {
                                     <Paperclip className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors" />
                                     <input
                                         type="file"
-                                        accept=".pdf,.doc,.docx"
+                                        accept={ACCEPTED_EXTENSIONS}
                                         className="hidden"
                                         onChange={handleFileChange}
                                         disabled={isFileUploadDisabled}
